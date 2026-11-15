@@ -1,5 +1,6 @@
 /* Uma cena por projeto. As de IoT mostram por cima as leituras que a cena simula. */
 import { useRef, useState } from "react";
+import type { AeroClimaStatus } from "../../three/scenes/projects/aeroClima";
 import type { Crop, GreenhouseReadings, createEstufasScene } from "../../three/scenes/projects/estufas";
 import type { AlertLevel } from "../../three/scenes/projects/tempGuard";
 import { ProjectStage } from "./ProjectStage";
@@ -14,6 +15,34 @@ const formatLux = (value: number) => value.toLocaleString("pt-BR");
 
 export function BlintecScene({ description }: SceneProps) {
   return <ProjectStage description={description} create={(three, viewport) => three.createBlintecScene(viewport)} />;
+}
+
+const DESTINATIONS = ["MQTT para o Node-RED", "Google Sheets", "Email diário"] as const;
+const formatClock = (minutes: number) => `${String(Math.floor(minutes / 60)).padStart(2, "0")}:00`;
+
+export function AeroClimaScene({ description }: SceneProps) {
+  const [status, setStatus] = useState<AeroClimaStatus>({ clock: 14 * 60, sending: [false, false, false] });
+
+  return (
+    <ProjectStage
+      description={description}
+      create={(three, viewport) => three.createAeroClimaScene(viewport, { onStatus: setStatus })}
+    >
+      <div className="gh-read">
+        <span className="chip-s">
+          <b>{formatClock(status.clock)}</b> NTP
+        </span>
+      </div>
+      <div className="gh-relays" aria-hidden="true">
+        {DESTINATIONS.map((name, i) => (
+          <span key={name} className={status.sending[i] ? "on" : undefined}>
+            <i />
+            {name}
+          </span>
+        ))}
+      </div>
+    </ProjectStage>
+  );
 }
 
 export function CampusScene({ description }: SceneProps) {

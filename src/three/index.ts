@@ -5,6 +5,7 @@ import { motion } from "./engine/motion";
 export { createHeroScene } from "./scenes/hero";
 export { createVestSequence } from "./scenes/vestSequence";
 export { createBlintecScene } from "./scenes/projects/blintec";
+export { createAeroClimaScene } from "./scenes/projects/aeroClima";
 export { createCampusScene } from "./scenes/projects/campus";
 export { createTempGuardScene } from "./scenes/projects/tempGuard";
 export { createEstufasScene } from "./scenes/projects/estufas";

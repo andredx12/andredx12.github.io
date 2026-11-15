@@ -1,11 +1,13 @@
 /* Projetos do portfólio, na ordem em que aparecem */
 
 /** Cena 3D que acompanha o projeto. */
-export type ProjectScene = "blintec" | "campus" | "tempguard" | "estufas";
+export type ProjectScene = "blintec" | "aeroclima" | "campus" | "tempguard" | "estufas";
 
 export interface RepoLink {
   label: string;
   url: string;
+  /** Link que não é repositório (ex.: simulação no Wokwi): aparece sem o ícone do GitHub. */
+  external?: boolean;
 }
 
 export interface Project {
@@ -20,7 +22,7 @@ export interface Project {
   tech: string[];
   /** O que a animação mostra, pra quem usa leitor de tela. */
   sceneDescription: string;
-  /** Repositórios públicos do projeto. */
+  /** Repositórios públicos do projeto e, se houver, a simulação. */
   repos: RepoLink[];
 }
 
@@ -38,6 +40,22 @@ export const projects: Project[] = [
     repos: [
       { label: "Back-end no GitHub", url: "https://github.com/andredx12/blintec" },
       { label: "Front-end no GitHub", url: "https://github.com/andredx12/blintec-frontend" },
+    ],
+  },
+  {
+    id: "aeroclima",
+    scene: "aeroclima",
+    kind: "Projeto individual",
+    title: "AeroClima",
+    note: "Estação meteorológica IoT com ESP32. Atividade da disciplina de Internet das Coisas na UMC, simulada no Wokwi.",
+    summary:
+      "Estação meteorológica em MicroPython no ESP32 que lê sensores, publica via MQTT para uma dashboard no Node-RED, grava as leituras no Google Sheets e envia um relatório diário por email, tudo direto do microcontrolador.",
+    tech: ["ESP32", "MicroPython", "Wokwi", "MQTT", "HiveMQ", "Node-RED", "Google Sheets", "Apps Script", "SMTP", "NTP", "OpenWeatherMap API"],
+    sceneDescription:
+      "Animação: o ESP32 lê os sensores e envia os dados em três caminhos, por MQTT para a dashboard a cada leitura, por HTTPS para a planilha a cada seis leituras e por email quando o relógio do NTP vira o dia.",
+    repos: [
+      { label: "Código no GitHub", url: "https://github.com/andredx12/aeroclima-esp32" },
+      { label: "Simulação no Wokwi", url: "https://wokwi.com/projects/479254361197393921", external: true },
     ],
   },
   {

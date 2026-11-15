@@ -1,10 +1,11 @@
 import type { ComponentType } from "react";
 import { ChipList } from "../../components/ChipList";
 import { projectAnchor, type Project, type ProjectScene } from "../../data/projects";
-import { BlintecScene, CampusScene, EstufasScene, TempGuardScene, type SceneProps } from "./ProjectScenes";
+import { AeroClimaScene, BlintecScene, CampusScene, EstufasScene, TempGuardScene, type SceneProps } from "./ProjectScenes";
 
 const scenes: Record<ProjectScene, ComponentType<SceneProps>> = {
   blintec: BlintecScene,
+  aeroclima: AeroClimaScene,
   campus: CampusScene,
   tempguard: TempGuardScene,
   estufas: EstufasScene,
@@ -42,7 +43,7 @@ export function ProjectCard({ project, flip }: ProjectCardProps) {
           {project.repos.map((repo) => (
             <li key={repo.url}>
               <a href={repo.url} target="_blank" rel="noreferrer">
-                <GitHubMark />
+                {!repo.external && <GitHubMark />}
                 {repo.label}
               </a>
             </li>
