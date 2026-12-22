@@ -1,7 +1,7 @@
 /* Projetos do portfólio, na ordem em que aparecem */
 
 /** Cena 3D que acompanha o projeto. */
-export type ProjectScene = "blintec" | "aeroclima" | "campus" | "tempguard" | "estufas";
+export type ProjectScene = "pipeline" | "blintec" | "aeroclima" | "campus" | "tempguard" | "estufas";
 
 export interface RepoLink {
   label: string;
@@ -27,6 +27,22 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "brazil-fuel-pipeline",
+    scene: "pipeline",
+    kind: "Projeto individual",
+    title: "Brazil Fuel Data Pipeline",
+    note: "Projeto pessoal de dados, com o notebook e o dataset tratado publicados no Kaggle.",
+    summary:
+      "Pipeline ETL com os preços de combustíveis da ANP de 2024 e 2025: 1,7 milhão de coletas, 19.765 postos e 27 UFs. Os dados passam pelas camadas raw, silver e gold, são limpos e validados em Python e viram um modelo estrela em DuckDB, com uma tabela fato e cinco dimensões, consultado em SQL.",
+    tech: ["Python", "Pandas", "Parquet", "DuckDB", "SQL", "Modelo estrela", "Kaggle"],
+    sceneDescription:
+      "Animação: três bancos de dados, raw, silver e gold, sobem do palco. Pacotes de dados saem cinzas e desalinhados da camada raw, ficam azuis na silver e dourados ao chegar na gold, enquanto o contador mostra as coletas carregadas no modelo.",
+    repos: [
+      { label: "Código no GitHub", url: "https://github.com/andredx12/brazil-fuel-data-pipeline" },
+      { label: "Notebook no Kaggle", url: "https://www.kaggle.com/code/andeklekkdk/brazil-fuel-data-pipeline", external: true },
+    ],
+  },
   {
     id: "blintec",
     scene: "blintec",

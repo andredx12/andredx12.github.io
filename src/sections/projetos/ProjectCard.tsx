@@ -1,9 +1,10 @@
 import type { ComponentType } from "react";
 import { ChipList } from "../../components/ChipList";
 import { projectAnchor, type Project, type ProjectScene } from "../../data/projects";
-import { AeroClimaScene, BlintecScene, CampusScene, EstufasScene, TempGuardScene, type SceneProps } from "./ProjectScenes";
+import { AeroClimaScene, BlintecScene, CampusScene, EstufasScene, FuelPipelineScene, TempGuardScene, type SceneProps } from "./ProjectScenes";
 
 const scenes: Record<ProjectScene, ComponentType<SceneProps>> = {
+  pipeline: FuelPipelineScene,
   blintec: BlintecScene,
   aeroclima: AeroClimaScene,
   campus: CampusScene,

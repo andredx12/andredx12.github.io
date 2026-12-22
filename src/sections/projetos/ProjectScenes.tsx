@@ -1,6 +1,7 @@
 /* Uma cena por projeto. As de IoT mostram por cima as leituras que a cena simula. */
 import { useRef, useState } from "react";
 import type { AeroClimaStatus } from "../../three/scenes/projects/aeroClima";
+import type { PipelineStatus } from "../../three/scenes/projects/fuelPipeline";
 import type { Crop, GreenhouseReadings, createEstufasScene } from "../../three/scenes/projects/estufas";
 import type { AlertLevel } from "../../three/scenes/projects/tempGuard";
 import { ProjectStage } from "./ProjectStage";
@@ -12,6 +13,33 @@ export interface SceneProps {
 const LEVEL_COLORS = ["#22c55e", "#facc15", "#ef4444"] as const;
 const formatTemp = (value: number) => `${value.toFixed(1).replace(".", ",")} °C`;
 const formatLux = (value: number) => value.toLocaleString("pt-BR");
+
+const LAYER_NAMES = ["raw", "silver", "gold"] as const;
+
+export function FuelPipelineScene({ description }: SceneProps) {
+  const [status, setStatus] = useState<PipelineStatus>({ rows: 0, active: 0 });
+
+  return (
+    <ProjectStage
+      description={description}
+      create={(three, viewport) => three.createFuelPipelineScene(viewport, { onStatus: setStatus })}
+    >
+      <div className="gh-read">
+        <span className="chip-s">
+          <b>{status.rows.toLocaleString("pt-BR")}</b> coletas
+        </span>
+      </div>
+      <div className="gh-relays" aria-hidden="true">
+        {LAYER_NAMES.map((name, i) => (
+          <span key={name} className={status.active === i ? "on" : undefined}>
+            <i />
+            {name}
+          </span>
+        ))}
+      </div>
+    </ProjectStage>
+  );
+}
 
 export function BlintecScene({ description }: SceneProps) {
   return <ProjectStage description={description} create={(three, viewport) => three.createBlintecScene(viewport)} />;
