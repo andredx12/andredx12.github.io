@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import type { AeroClimaStatus } from "../../three/scenes/projects/aeroClima";
 import type { PipelineStatus } from "../../three/scenes/projects/fuelPipeline";
+import type { ForecastStatus } from "../../three/scenes/projects/stockForecast";
 import type { Crop, GreenhouseReadings, createEstufasScene } from "../../three/scenes/projects/estufas";
 import type { AlertLevel } from "../../three/scenes/projects/tempGuard";
 import { ProjectStage } from "./ProjectStage";
@@ -32,6 +33,38 @@ export function FuelPipelineScene({ description }: SceneProps) {
       <div className="gh-relays" aria-hidden="true">
         {LAYER_NAMES.map((name, i) => (
           <span key={name} className={status.active === i ? "on" : undefined}>
+            <i />
+            {name}
+          </span>
+        ))}
+      </div>
+    </ProjectStage>
+  );
+}
+
+const FORECAST_STEPS = ["Histórico", "Regressão", "Previsão"] as const;
+
+export function StockForecastScene({ description }: SceneProps) {
+  const [status, setStatus] = useState<ForecastStatus>({ phase: 0, day: 1 });
+
+  return (
+    <ProjectStage
+      description={description}
+      create={(three, viewport) => three.createStockForecastScene(viewport, { onStatus: setStatus })}
+    >
+      <div className="gh-read">
+        <span className="chip-s">
+          <b>dia {status.day}</b>
+        </span>
+        {status.phase === 2 && (
+          <span className="chip-s">
+            <b>MAE 2,82</b> un.
+          </span>
+        )}
+      </div>
+      <div className="gh-relays" aria-hidden="true">
+        {FORECAST_STEPS.map((name, i) => (
+          <span key={name} className={status.phase === i ? "on" : undefined}>
             <i />
             {name}
           </span>
