@@ -9,6 +9,7 @@ export { createAeroClimaScene } from "./scenes/projects/aeroClima";
 export { createCampusScene } from "./scenes/projects/campus";
 export { createTempGuardScene } from "./scenes/projects/tempGuard";
 export { createEstufasScene } from "./scenes/projects/estufas";
+export { createFuelPipelineScene } from "./scenes/projects/fuelPipeline";
 
 /** Controles do painel de testes (#dev). */
 export const devTools = {
