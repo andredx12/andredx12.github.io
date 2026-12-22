@@ -1,10 +1,10 @@
 export const profile = {
   name: "André Quintino",
-  role: "Estudante de Engenharia de Software, focado em back-end.",
+  role: "Estudante de Engenharia de Software, focado em dados.",
   intro:
-    "Construo APIs e sistemas com Java, Spring Boot e PostgreSQL. Trabalho numa fábrica de coletes balísticos desde 2021, e foi de lá que saiu meu principal projeto.",
+    "Construo pipelines de dados com Python, SQL e PostgreSQL, da extração ao modelo estrela. Trabalho numa fábrica de coletes balísticos desde 2021, e de lá também saiu um sistema de controle de produção com Java e Spring Boot.",
   availability:
-    "Procuro estágio em back-end, de manhã ou à tarde. Presencial ou híbrido em Mogi das Cruzes, Suzano e São Paulo. Em outras cidades, remoto.",
+    "Procuro estágio em Engenharia de Dados, Análise de Dados ou Cloud, de manhã ou à tarde. Presencial ou híbrido em Mogi das Cruzes, Suzano e São Paulo. Em outras cidades, remoto.",
   facts: [
     { label: "Formação", value: "Engenharia de Software na UMC, 7º semestre" },
     { label: "Formatura", value: "Julho de 2027" },

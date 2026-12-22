@@ -1,7 +1,7 @@
 export const stackGroups = [
-  { title: "Back-end", items: ["Java", "Spring Boot", "C#", "Python"] },
-  { title: "Banco de dados", items: ["PostgreSQL", "SQL", "Flyway"] },
-  { title: "APIs e segurança", items: ["REST", "JWT", "Controle de acesso por perfil"] },
-  { title: "Front-end", items: ["React", "TypeScript", "Tailwind CSS"] },
-  { title: "Ferramentas", items: ["Docker", "Git", "GitHub"] },
+  { title: "Dados", items: ["Python", "Pandas", "SQL", "ETL"] },
+  { title: "Banco de dados", items: ["PostgreSQL", "DuckDB", "Parquet"] },
+  { title: "Infraestrutura", items: ["Docker", "Linux", "GitHub Actions"] },
+  { title: "Back-end", items: ["Java", "Spring Boot", "C#", "Django"] },
+  { title: "Ferramentas", items: ["Git", "GitHub", "Jupyter", "Kaggle"] },
 ] as const;
