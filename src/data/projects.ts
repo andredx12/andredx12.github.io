@@ -1,7 +1,7 @@
 /* Projetos do portfólio, na ordem em que aparecem */
 
 /** Cena 3D que acompanha o projeto. */
-export type ProjectScene = "pipeline" | "blintec" | "aeroclima" | "campus" | "tempguard" | "estufas";
+export type ProjectScene = "pipeline" | "forecast" | "blintec" | "aeroclima" | "campus" | "tempguard" | "estufas";
 
 export interface RepoLink {
   label: string;
@@ -44,6 +44,19 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "previsao-consumo-estoque",
+    scene: "forecast",
+    kind: "Projeto de estudo",
+    title: "Previsão de Consumo de Estoque",
+    note: "Feito pra estudar análise de dados e modelos preditivos. Os dados são sintéticos, gerados pra simular um item de estoque.",
+    summary:
+      "Análise exploratória de 180 dias de consumo de um item, com tendência de alta e sazonalidade semanal, e um modelo de regressão linear que prevê os últimos 14 dias. O erro médio ficou em 2,82 unidades, e o notebook discute por que a reta não pega a sazonalidade e o que testar depois.",
+    tech: ["Python", "pandas", "numpy", "scikit-learn", "matplotlib", "Jupyter"],
+    sceneDescription:
+      "Animação: as barras do consumo diário sobem uma a uma, a reta da regressão atravessa o gráfico seguindo a tendência e, no fim, as barras azuis mostram os dias que o modelo prevê.",
+    repos: [{ label: "Código no GitHub", url: "https://github.com/andredx12/previsao-consumo-estoque" }],
+  },
+  {
     id: "blintec",
     scene: "blintec",
     kind: "Projeto de estudo",
@@ -59,22 +72,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "aeroclima",
-    scene: "aeroclima",
-    kind: "Projeto individual",
-    title: "AeroClima",
-    note: "Estação meteorológica IoT com ESP32. Atividade da disciplina de Internet das Coisas na UMC, simulada no Wokwi.",
-    summary:
-      "Estação meteorológica em MicroPython no ESP32 que lê sensores, publica via MQTT para uma dashboard no Node-RED, grava as leituras no Google Sheets e envia um relatório diário por email, tudo direto do microcontrolador.",
-    tech: ["ESP32", "MicroPython", "Wokwi", "MQTT", "HiveMQ", "Node-RED", "Google Sheets", "Apps Script", "SMTP", "NTP", "OpenWeatherMap API"],
-    sceneDescription:
-      "Animação: o ESP32 lê os sensores e envia os dados em três caminhos, por MQTT para a dashboard a cada leitura, por HTTPS para a planilha a cada seis leituras e por email quando o relógio do NTP vira o dia.",
-    repos: [
-      { label: "Código no GitHub", url: "https://github.com/andredx12/aeroclima-esp32" },
-      { label: "Simulação no Wokwi", url: "https://wokwi.com/projects/479254361197393921", external: true },
-    ],
-  },
-  {
     id: "emprestacampus",
     scene: "campus",
     kind: "Projeto em grupo",
@@ -85,32 +82,7 @@ export const projects: Project[] = [
     tech: ["Python", "Django", "DRF", "PostgreSQL", "pytest"],
     sceneDescription: "Animação: notebook abre, pede o código de verificação e o cadeado destrava.",
     repos: [{ label: "Código no GitHub", url: "https://github.com/carlosvbr/EmprestaCampus" }],
-  },
-  {
-    id: "tempguard",
-    scene: "tempguard",
-    kind: "Projeto pessoal",
-    title: "TempGuard",
-    note: "Simulado no Wokwi, sem hardware físico.",
-    summary:
-      "Monitor de temperatura e umidade com alertas visuais e sonoros. Um ESP32 lê o sensor DHT22 e aciona LEDs verde, amarelo e vermelho e um buzzer quando os valores saem da faixa.",
-    tech: ["ESP32", "MicroPython", "DHT22", "Wokwi"],
-    sceneDescription: "Animação: placa ESP32 lê o sensor DHT22 e acende LEDs verde, amarelo e vermelho conforme a temperatura sobe.",
-    repos: [{ label: "Código no GitHub", url: "https://github.com/andredx12/TempGuard" }],
-  },
-  {
-    id: "estufas",
-    scene: "estufas",
-    kind: "Projeto em grupo",
-    title: "Estufas IoT",
-    note: "Trabalho da disciplina de Internet das Coisas na UMC, feito em três pessoas. Simulado no Wokwi.",
-    summary:
-      "Controlador automático para duas estufas, uma de alface e outra de repolho. Um ESP32 lê temperatura, umidade do ar, umidade do solo e luminosidade, e liga por relés a irrigação, a ventilação e a iluminação conforme os limites de cada cultura.",
-    tech: ["ESP32", "MicroPython", "DHT22", "Relés", "Wokwi"],
-    sceneDescription:
-      "Animação: numa estufa, o ESP32 lê os sensores e liga a irrigação quando o solo seca, o exaustor quando esquenta e a lâmpada quando escurece. O botão troca a cultura entre alface e repolho.",
-    repos: [{ label: "Código no GitHub", url: "https://github.com/andredx12/estufas-iot-esp32" }],
-  },
+  }
 ];
 
 export const projectAnchor = (id: string) => `projeto-${id}`;

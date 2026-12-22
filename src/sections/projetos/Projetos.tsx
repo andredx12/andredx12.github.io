@@ -14,6 +14,12 @@ export function Projetos() {
           <ProjectCard key={project.id} project={project} flip={i % 2 === 1} />
         ))}
       </div>
+      <p className="wrap proj-more">
+        Também fiz projetos de IoT com coleta de dados de sensores:{" "}
+        <a href="https://github.com/andredx12/aeroclima-esp32">AeroClima</a>,{" "}
+        <a href="https://github.com/andredx12/estufas-iot-esp32">Estufas IoT</a> e{" "}
+        <a href="https://github.com/andredx12/TempGuard">TempGuard</a>.
+      </p>
     </section>
   );
 }

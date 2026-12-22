@@ -217,4 +217,13 @@
   .repo-links svg {
     color: var(--color-muted);
   }
+  .proj-more {
+    margin-top: 56px;
+    color: var(--color-muted);
+  }
+  .proj-more a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
